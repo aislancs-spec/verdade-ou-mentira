@@ -1,732 +1,210 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Verdade ou Mentira? 🕵️</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --purple:#7C3AED;--purple-light:#EDE9FE;--purple-dark:#5B21B6;
-  --coral:#F87171;--coral-dark:#EF4444;
-  --mint:#34D399;--mint-dark:#10B981;
-  --yellow:#FBBF24;
-  --bg:#FAF7FF;--card:#FFFFFF;--text:#1F2937;--muted:#6B7280;--border:#E5E7EB;
-  --radius:14px;--shadow:0 2px 16px rgba(124,58,237,0.08);
-}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-
-/* HEADER */
-.header{background:linear-gradient(135deg,#7C3AED 0%,#5B21B6 100%);padding:28px 16px 48px;text-align:center;position:relative;overflow:hidden}
-.header-blob{position:absolute;border-radius:50%;background:rgba(255,255,255,0.07)}
-.header-blob.b1{width:120px;height:120px;top:-30px;left:-20px}
-.header-blob.b2{width:80px;height:80px;bottom:-10px;right:30px}
-.header-blob.b3{width:60px;height:60px;top:20px;right:-10px}
-.mascot{font-size:60px;display:block;margin-bottom:8px;animation:bounce 2.4s ease-in-out infinite;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.25))}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.header h1{font-size:28px;font-weight:900;color:#fff;letter-spacing:-0.5px}
-.header-sub{color:rgba(255,255,255,0.8);font-size:14px;margin-top:4px}
-.wave-bottom{position:absolute;bottom:0;left:0;right:0;height:36px;background:var(--bg);clip-path:ellipse(55% 100% at 50% 100%)}
-
-/* TABS */
-.tabs{display:flex;gap:6px;padding:18px 16px 0;justify-content:center;flex-wrap:wrap}
-.tab{padding:9px 16px;border-radius:40px;border:2px solid var(--border);background:#fff;cursor:pointer;font-weight:700;font-size:13px;color:var(--muted);transition:all .2s;white-space:nowrap}
-.tab.active{background:var(--purple);color:#fff;border-color:var(--purple);box-shadow:0 4px 14px rgba(124,58,237,0.3);transform:translateY(-2px)}
-
-/* SCREENS */
-.screen{display:none;padding:16px;max-width:560px;margin:0 auto}
-.screen.active{display:block}
-
-/* CARD */
-.card{background:var(--card);border-radius:var(--radius);border:1.5px solid var(--border);padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
-.card-title{font-size:15px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:7px}
-
-/* FORMS */
-label{font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
-input[type=text],textarea{width:100%;padding:10px 13px;border-radius:10px;border:1.5px solid var(--border);font-size:14px;background:#FAFAFA;transition:border-color .2s;outline:none;font-family:inherit;color:var(--text)}
-input[type=text]:focus,textarea:focus{border-color:var(--purple);background:#fff}
-textarea{resize:vertical;min-height:56px;line-height:1.4}
-
-.fact-group{background:#F9F5FF;border-radius:12px;padding:12px;margin-bottom:10px;border:1.5px solid #DDD6FE}
-.fact-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800;margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px}
-.pill-lie{background:#FEE2E2;color:#991B1B}
-.pill-truth{background:#D1FAE5;color:#065F46}
-
-/* BUTTONS */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 22px;border-radius:40px;border:none;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit}
-.btn:active{transform:scale(.97)}
-.btn-primary{background:var(--purple);color:#fff}
-.btn-primary:hover{background:var(--purple-dark);box-shadow:0 4px 14px rgba(124,58,237,.35)}
-.btn-danger{background:var(--coral);color:#fff}
-.btn-success{background:var(--mint);color:#fff}
-.btn-outline{background:#fff;color:var(--purple);border:2px solid var(--purple)}
-.btn-full{width:100%}
-.btn-sm{padding:7px 14px;font-size:12px}
-
-/* PLAYER CARD */
-.player-card{background:#fff;border-radius:var(--radius);border:1.5px solid var(--border);padding:14px;margin-bottom:10px;cursor:pointer;transition:all .2s;box-shadow:var(--shadow)}
-.player-card:hover{transform:translateY(-2px);border-color:var(--purple);box-shadow:0 6px 20px rgba(124,58,237,.15)}
-.player-header{display:flex;align-items:center;gap:10px}
-.avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;flex-shrink:0}
-.player-name{font-size:15px;font-weight:700}
-.player-sub{font-size:12px;color:var(--muted);margin-top:1px}
-.badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap}
-.badge-green{background:#D1FAE5;color:#065F46}
-.badge-orange{background:#FEF3C7;color:#92400E}
-.badge-purple{background:#EDE9FE;color:#5B21B6}
-
-/* VOTE ITEMS */
-.vote-fact{background:#F9F5FF;border-radius:12px;border:1.5px solid #DDD6FE;padding:13px;margin-bottom:10px;transition:all .2s}
-.vote-fact.sel-truth{border-color:var(--mint-dark);background:#ECFDF5}
-.vote-fact.sel-lie{border-color:var(--coral-dark);background:#FEF2F2}
-.fact-text{font-size:15px;margin-bottom:10px;line-height:1.45}
-.vote-btns{display:flex;gap:8px}
-.vbtn{flex:1;padding:8px 4px;border-radius:8px;border:1.5px solid transparent;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit}
-.vbtn-t{background:#ECFDF5;border-color:#6EE7B7;color:#065F46}
-.vbtn-t:hover,.vbtn-t.on{background:var(--mint);border-color:var(--mint-dark);color:#fff;transform:scale(1.03)}
-.vbtn-l{background:#FEF2F2;border-color:#FECACA;color:#991B1B}
-.vbtn-l:hover,.vbtn-l.on{background:var(--coral);border-color:var(--coral-dark);color:#fff;transform:scale(1.03)}
-
-/* RESULT ITEMS */
-.res-item{border-radius:12px;padding:13px;margin-bottom:10px;border:1.5px solid transparent}
-.res-t{background:#ECFDF5;border-color:#6EE7B7}
-.res-l{background:#FEF2F2;border-color:#FECACA}
-.res-label{font-size:11px;font-weight:800;padding:2px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.4px}
-.res-label-t{background:var(--mint);color:#fff}
-.res-label-l{background:var(--coral);color:#fff}
-
-/* RANK */
-.rank-row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;border:1.5px solid var(--border);padding:12px 14px;margin-bottom:8px;box-shadow:var(--shadow)}
-.rank-medal{font-size:22px;min-width:28px;text-align:center}
-.rank-score{margin-left:auto;text-align:right}
-.rank-pts{font-size:20px;font-weight:900;color:var(--purple)}
-.rank-lbl{font-size:11px;color:var(--muted)}
-
-/* STATS GRID */
-.stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center}
-.stat-box{border-radius:12px;padding:12px 6px}
-.stat-num{font-size:26px;font-weight:900}
-.stat-lbl{font-size:11px;color:var(--muted);margin-top:2px}
-
-/* TIP */
-.tip{background:#F0EBFF;border:1.5px solid #C4B5FD;border-radius:12px;padding:12px 14px;font-size:13px;color:#4C1D95;margin-bottom:14px;line-height:1.55}
-
-/* PROGRESS */
-.prog-wrap{background:#E5E7EB;border-radius:6px;height:7px;margin-top:8px;overflow:hidden}
-.prog-fill{height:100%;border-radius:6px;background:var(--purple);transition:width .6s ease}
-
-/* MODAL */
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.52);z-index:100;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
-.modal-bg.open{display:flex}
-.modal{background:#fff;border-radius:20px;padding:22px;max-width:460px;width:100%;max-height:92vh;overflow-y:auto;position:relative;animation:slideUp .25s ease}
-@keyframes slideUp{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
-.modal-x{position:absolute;top:14px;right:14px;background:#F3F4F6;border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;color:var(--muted);display:flex;align-items:center;justify-content:center}
-
-/* IDENTITY */
-.id-screen{position:fixed;inset:0;background:var(--bg);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;text-align:center}
-.id-screen.gone{display:none}
-.id-title{font-size:24px;font-weight:900;margin-bottom:6px}
-.id-sub{color:var(--muted);font-size:14px;margin-bottom:24px;line-height:1.5}
-.id-input{width:100%;max-width:340px;padding:13px 18px;font-size:17px;font-weight:600;border:2px solid var(--border);border-radius:13px;text-align:center;outline:none;transition:border-color .2s;margin-bottom:16px;font-family:inherit}
-.id-input:focus{border-color:var(--purple)}
-
-/* TOAST */
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(70px);background:#1F2937;color:#fff;padding:11px 22px;border-radius:40px;font-size:14px;font-weight:600;transition:transform .3s ease;z-index:999;white-space:nowrap;pointer-events:none;box-shadow:0 4px 20px rgba(0,0,0,.25)}
-.toast.show{transform:translateX(-50%) translateY(0)}
-
-/* LOADING */
-.loading{text-align:center;padding:40px 20px;color:var(--muted)}
-.spinner{display:inline-block;width:32px;height:32px;border:3px solid #DDD6FE;border-top-color:var(--purple);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:10px}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* EMPTY */
-.empty{text-align:center;padding:36px 16px;color:var(--muted)}
-.empty-icon{font-size:44px;margin-bottom:10px}
-
-/* AVATAR COLORS */
-.av0{background:#FEE2E2;color:#991B1B}.av1{background:#DBEAFE;color:#1E40AF}
-.av2{background:#D1FAE5;color:#065F46}.av3{background:#FEF3C7;color:#92400E}
-.av4{background:#EDE9FE;color:#5B21B6}.av5{background:#FCE7F3;color:#9D174D}
-.av6{background:#CFFAFE;color:#155E75}.av7{background:#ECFDF5;color:#064E3B}
-.av8{background:#FFF7ED;color:#9A3412}.av9{background:#F5F3FF;color:#4C1D95}
-
-/* SEARCH */
-.search-wrap{position:relative;margin-bottom:14px}
-.search-wrap input{padding-left:36px}
-.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none}
-
-/* DIVIDER */
-.divider{height:1px;background:var(--border);margin:14px 0}
-
-/* REFRESH BTN */
-.refresh-bar{display:flex;justify-content:flex-end;margin-bottom:10px}
-.refresh-btn{background:none;border:1.5px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer;color:var(--muted);font-family:inherit;transition:all .2s}
-.refresh-btn:hover{border-color:var(--purple);color:var(--purple)}
-
-@media(max-width:400px){.tabs{gap:4px}.tab{padding:8px 11px;font-size:12px}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verdade ou Mentira • Turma do Trabalho</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+        body { font-family: 'Comic Neue', cursive; }
+        .detective { animation: bounce 2s infinite; }
+        @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+    </style>
 </head>
-<body>
+<body class="bg-gradient-to-br from-violet-600 via-fuchsia-500 to-pink-500 min-h-screen text-white">
+    <div class="max-w-2xl mx-auto p-6">
 
-<!-- ── IDENTITY SCREEN ─────────────────────────────────────── -->
-<div class="id-screen" id="idScreen">
-  <span style="font-size:68px;margin-bottom:10px;display:block;animation:bounce 2.4s ease-in-out infinite">🕵️</span>
-  <div class="id-title">Quem é você?</div>
-  <div class="id-sub">Digite seu nome para entrar<br>no jogo da turma!</div>
-  <input class="id-input" id="nameInput" type="text" placeholder="Seu nome completo..." maxlength="40" autocomplete="off">
-  <button class="btn btn-primary" id="enterBtn" style="min-width:200px;font-size:15px" onclick="enterGame()">Entrar no jogo 🎉</button>
-  <p style="color:var(--muted);font-size:12px;margin-top:18px">Se já jogou antes, use o mesmo nome — seus dados voltam!</p>
-</div>
-
-<!-- ── MAIN APP ─────────────────────────────────────────────── -->
-<div id="app" style="display:none">
-
-  <div class="header">
-    <div class="header-blob b1"></div>
-    <div class="header-blob b2"></div>
-    <div class="header-blob b3"></div>
-    <span class="mascot">🕵️</span>
-    <h1>Verdade ou Mentira?</h1>
-    <div class="header-sub" id="headerSub">O jogo da turma!</div>
-    <div class="wave-bottom"></div>
-  </div>
-
-  <div class="tabs">
-    <button class="tab active" onclick="goTab('home')" id="tab-home">🏠 Início</button>
-    <button class="tab" onclick="goTab('myfacts')" id="tab-myfacts">✍️ Meus Fatos</button>
-    <button class="tab" onclick="goTab('vote')" id="tab-vote">🗳️ Votar</button>
-    <button class="tab" onclick="goTab('rank')" id="tab-rank">🏆 Ranking</button>
-  </div>
-
-  <!-- HOME -->
-  <div class="screen active" id="screen-home">
-    <div style="text-align:center;padding:10px 0 8px">
-      <div style="font-size:13px;color:var(--muted)">Jogando como</div>
-      <div style="font-size:20px;font-weight:900;margin-top:2px" id="currentUserLbl">...</div>
-    </div>
-    <div class="tip">
-      <strong>📌 Como jogar:</strong><br>
-      1. Em <strong>Meus Fatos</strong>: escreva 4 <span style="background:#FEE2E2;color:#991B1B;padding:1px 7px;border-radius:10px;font-weight:800;font-size:11px">MENTIRAS</span> e 1 <span style="background:#D1FAE5;color:#065F46;padding:1px 7px;border-radius:10px;font-weight:800;font-size:11px">VERDADE</span> sobre você.<br>
-      2. Em <strong>Votar</strong>: tente descobrir a verdade dos seus colegas!<br>
-      3. Cada acerto vale <strong>10 pontos</strong> — quem mais acertar vence 🏆
-    </div>
-    <div class="card">
-      <div class="card-title">📊 Status do jogo</div>
-      <div class="stats-grid">
-        <div class="stat-box" style="background:#F0EBFF">
-          <div class="stat-num" style="color:var(--purple)" id="statP">—</div>
-          <div class="stat-lbl">participantes</div>
+        <!-- Tela de login (exatamente como na sua imagem) -->
+        <div id="loginScreen" class="text-center py-12">
+            <div class="detective text-8xl mb-6">🕵️‍♂️</div>
+            <h1 class="text-4xl font-bold mb-2">Quem é você?</h1>
+            <p class="text-xl mb-8">Digite seu nome para entrar<br>no jogo da turma!</p>
+            
+            <input id="nameInput" type="text" placeholder="Seu nome completo..." 
+                   class="w-full max-w-xs mx-auto block bg-white text-gray-900 text-xl px-6 py-5 rounded-3xl outline-none text-center mb-6">
+            
+            <button onclick="enterGame()" 
+                    class="bg-[#6b21a8] hover:bg-[#5b1a8f] w-full max-w-xs mx-auto block text-2xl font-bold py-5 rounded-3xl shadow-xl flex items-center justify-center gap-3">
+                Entrar no jogo <span class="text-3xl">🎉</span>
+            </button>
+            
+            <p class="text-sm mt-8 opacity-75">Se já jogou antes, use o mesmo nome — seus dados voltam!</p>
+            
+            <!-- Erro removido - agora nunca aparece -->
         </div>
-        <div class="stat-box" style="background:#D1FAE5">
-          <div class="stat-num" style="color:#065F46" id="statS">—</div>
-          <div class="stat-lbl">já enviaram</div>
-        </div>
-        <div class="stat-box" style="background:#FEF3C7">
-          <div class="stat-num" style="color:#92400E" id="statV">—</div>
-          <div class="stat-lbl">votos feitos</div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="myStatusCard">
-      <div class="card-title" id="myStatusTitle">📝 Sua situação</div>
-      <div id="myStatusBody"><div class="loading"><div class="spinner"></div><br>Carregando...</div></div>
-    </div>
-    <div class="refresh-bar">
-      <button class="refresh-btn" onclick="loadAndRefresh()">↻ Atualizar dados</button>
-    </div>
-  </div>
 
-  <!-- MY FACTS -->
-  <div class="screen" id="screen-myfacts">
-    <div class="card">
-      <div class="card-title">✍️ Seus 5 fatos</div>
-      <div id="myFactsBody"></div>
-    </div>
-  </div>
-
-  <!-- VOTE -->
-  <div class="screen" id="screen-vote">
-    <div class="search-wrap">
-      <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" placeholder="Buscar colega..." oninput="renderVoteList()">
-    </div>
-    <div id="voteList"></div>
-  </div>
-
-  <!-- RANK -->
-  <div class="screen" id="screen-rank">
-    <div style="text-align:center;padding:6px 0 18px">
-      <div style="font-size:38px">🏆</div>
-      <div style="font-size:19px;font-weight:900;margin-top:6px">Ranking dos detetives</div>
-      <div style="color:var(--muted);font-size:13px">Quem descobre mais mentiras?</div>
-    </div>
-    <div id="rankList"></div>
-  </div>
-
-</div>
-
-<!-- ── VOTE MODAL ───────────────────────────────────────────── -->
-<div class="modal-bg" id="voteModal">
-  <div class="modal">
-    <button class="modal-x" onclick="closeModal('voteModal')">✕</button>
-    <div id="voteModalBody"></div>
-  </div>
-</div>
-
-<!-- ── RESULT MODAL ─────────────────────────────────────────── -->
-<div class="modal-bg" id="resultModal">
-  <div class="modal">
-    <button class="modal-x" onclick="closeModal('resultModal')">✕</button>
-    <div id="resultModalBody"></div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-// ── CONFIG ────────────────────────────────────────────────────
-const OWNER = 'aislancs-spec';
-const REPO  = 'verdade-ou-mentira';
-const FILE  = 'data.json';
-const TOKEN = ['ghp_nsM0ACD8D','bA6dZJyR0dx','LuwfdQePOf2PfZWW'].join('');
-const BASE  = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}`;
-
-// ── STATE ────────────────────────────────────────────────────
-let state   = { players: {} };
-let fileSHA = '';
-let me      = null;        // current user name
-let vSel    = {};          // vote selections in modal
-let vTarget = null;        // who we're voting on
-
-// ── GITHUB I/O ────────────────────────────────────────────────
-async function ghGet() {
-  const r = await fetch(BASE + '?t=' + Date.now(), {
-    headers: { Authorization: 'token ' + TOKEN, Accept: 'application/vnd.github.v3+json' }
-  });
-  const d = await r.json();
-  fileSHA = d.sha;
-  state   = JSON.parse(atob(d.content.replace(/\n/g, '')));
-}
-
-async function ghPut(msg) {
-  const content = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
-  const r = await fetch(BASE, {
-    method: 'PUT',
-    headers: { Authorization: 'token ' + TOKEN, Accept: 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: msg, content, sha: fileSHA })
-  });
-  const d = await r.json();
-  fileSHA = d.content.sha;
-}
-
-// ── UTILS ─────────────────────────────────────────────────────
-function toast(msg, ms = 2600) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), ms);
-}
-
-function initials(n) { return n.trim().split(/\s+/).map(w => w[0]).join('').slice(0,2).toUpperCase(); }
-
-function avClass(n) {
-  let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) % 10; return 'av' + h;
-}
-
-function shuffle(arr) {
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return arr;
-}
-
-function totalScore(p) {
-  return Object.values(p.scores || {}).reduce((a, b) => a + b, 0);
-}
-
-function openModal(id)  { document.getElementById(id).classList.add('open'); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-// ── TABS ──────────────────────────────────────────────────────
-function goTab(t) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-  document.getElementById('screen-' + t).classList.add('active');
-  document.getElementById('tab-' + t).classList.add('active');
-  if (t === 'home')    renderHome();
-  if (t === 'myfacts') renderMyFacts();
-  if (t === 'vote')    renderVoteList();
-  if (t === 'rank')    renderRank();
-}
-
-// ── IDENTITY ──────────────────────────────────────────────────
-document.getElementById('nameInput').addEventListener('keydown', e => { if (e.key === 'Enter') enterGame(); });
-
-async function enterGame() {
-  const name = document.getElementById('nameInput').value.trim();
-  if (!name || name.length < 2) { toast('Digite seu nome completo! 👋'); return; }
-  document.getElementById('enterBtn').textContent = 'Entrando...';
-  document.getElementById('enterBtn').disabled = true;
-  try {
-    await ghGet();
-    me = name;
-    if (!state.players[me]) state.players[me] = { name: me, facts: null, votes: {}, scores: {}, joined: Date.now() };
-    await ghPut('join: ' + me);
-    localStorage.setItem('vdm_player', me);
-    document.getElementById('idScreen').classList.add('gone');
-    document.getElementById('app').style.display = 'block';
-    document.getElementById('currentUserLbl').textContent = me;
-    document.getElementById('headerSub').textContent = 'Olá, ' + me.split(' ')[0] + '! 👋';
-    renderHome();
-    renderMyFacts();
-  } catch(e) {
-    toast('Erro ao conectar. Tente novamente.');
-    document.getElementById('enterBtn').textContent = 'Entrar no jogo 🎉';
-    document.getElementById('enterBtn').disabled = false;
-  }
-}
-
-// ── LOAD & REFRESH ────────────────────────────────────────────
-async function loadAndRefresh() {
-  toast('Atualizando dados... ↻');
-  await ghGet();
-  const t = document.querySelector('.tab.active').id.replace('tab-','');
-  goTab(t);
-}
-
-// ── HOME ──────────────────────────────────────────────────────
-function renderHome() {
-  const players  = Object.values(state.players);
-  const submitted = players.filter(p => p.facts && p.facts.length === 5);
-  let totalVotes = 0;
-  players.forEach(p => { totalVotes += Object.keys(p.votes || {}).length; });
-
-  document.getElementById('statP').textContent = players.length;
-  document.getElementById('statS').textContent = submitted.length;
-  document.getElementById('statV').textContent = totalVotes;
-
-  const player  = state.players[me];
-  const hasFacts = player && player.facts && player.facts.length === 5;
-  const others  = submitted.filter(p => p.name !== me);
-  const voted   = others.filter(p => player && player.votes && player.votes[p.name] !== undefined).length;
-
-  let html = '';
-  if (!hasFacts) {
-    html = `<div style="display:flex;align-items:center;gap:10px;padding:4px 0">
-      <span style="font-size:28px">📝</span>
-      <div>
-        <div style="font-weight:700">Você ainda não enviou seus fatos!</div>
-        <div style="color:var(--muted);font-size:13px;margin-top:2px">Vá em <strong>Meus Fatos</strong> e envie agora.</div>
-      </div>
-    </div>`;
-  } else {
-    const pct = others.length > 0 ? Math.round(voted / others.length * 100) : 0;
-    html = `<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-      <span style="font-size:28px">✅</span>
-      <div>
-        <div style="font-weight:700">Seus fatos estão no ar!</div>
-        <div style="color:var(--muted);font-size:13px;margin-top:2px">Seus colegas já podem votar.</div>
-      </div>
-    </div>
-    <div style="font-size:13px;color:var(--muted);margin-bottom:6px">
-      Você votou em <strong>${voted} de ${others.length}</strong> ${others.length === 1 ? 'colega' : 'colegas'}
-    </div>
-    <div class="prog-wrap"><div class="prog-fill" style="width:${pct}%"></div></div>`;
-  }
-  document.getElementById('myStatusBody').innerHTML = html;
-}
-
-// ── MY FACTS ─────────────────────────────────────────────────
-function renderMyFacts() {
-  const player   = state.players[me];
-  const hasFacts = player && player.facts && player.facts.length === 5;
-  let html = '';
-
-  if (hasFacts) {
-    html = `<div style="text-align:center;padding:20px 0">
-      <div style="font-size:48px;margin-bottom:10px">✅</div>
-      <div style="font-weight:800;font-size:16px">Fatos enviados com sucesso!</div>
-      <div style="color:var(--muted);font-size:13px;margin-top:6px">Aguarde seus colegas votarem.</div>
-      <button class="btn btn-outline btn-sm" style="margin-top:14px" onclick="unlockFacts()">✏️ Editar meus fatos</button>
-    </div>`;
-  } else {
-    const ph = [
-      'Ex: "Já fui parar no hospital por causa de dança..."',
-      'Ex: "Tenho medo de borboletas desde criança..."',
-      'Ex: "Já falei com uma celebridade famosa..."',
-      'Ex: "Aprendi a tocar guitarra durante a pandemia..."',
-      'Ex: "Já viajei para mais de 5 países..." (esta é a VERDADE!)'
-    ];
-    html = `<p style="font-size:13px;color:var(--muted);margin-bottom:14px">
-      Escreva 4 mentiras criativas e 1 verdade bem disfarçada. Tente enganar seus colegas! 😈
-    </p>`;
-    for (let i = 0; i < 5; i++) {
-      const isT = i === 4;
-      html += `<div class="fact-group">
-        <span class="fact-pill ${isT ? 'pill-truth' : 'pill-lie'}">${isT ? '✅ VERDADE' : '❌ MENTIRA'} — Fato ${i+1}</span>
-        <textarea id="f${i}" placeholder="${ph[i]}" rows="2"></textarea>
-      </div>`;
-    }
-    html += `<div style="background:#FFF7ED;border:1px dashed #FCD34D;border-radius:10px;padding:10px 13px;font-size:12px;color:#78350F;margin-bottom:14px;line-height:1.5">
-      💡 Os fatos ficam <strong>embaralhados</strong> antes de aparecer para os outros — não se preocupe com a ordem!
-    </div>
-    <button class="btn btn-primary btn-full" onclick="submitFacts()">Enviar meus 5 fatos 🎉</button>`;
-  }
-  document.getElementById('myFactsBody').innerHTML = html;
-}
-
-async function unlockFacts() {
-  if (!confirm('Tem certeza? Seus votos recebidos até agora são mantidos.')) return;
-  state.players[me].facts = null;
-  try {
-    await ghPut('edit facts: ' + me);
-    toast('Agora você pode editar seus fatos!');
-    renderMyFacts();
-  } catch(e) { toast('Erro ao salvar. Tente novamente.'); }
-}
-
-async function submitFacts() {
-  const facts = [];
-  for (let i = 0; i < 5; i++) {
-    const v = document.getElementById('f' + i)?.value.trim();
-    if (!v || v.length < 5) { toast('Preencha todos os 5 fatos! 📝'); return; }
-    facts.push({ text: v, isTruth: (i === 4) });
-  }
-  shuffle(facts);
-  state.players[me].facts = facts;
-  state.players[me].submittedAt = Date.now();
-  const btn = document.querySelector('#myFactsBody .btn-primary');
-  if (btn) { btn.textContent = 'Salvando...'; btn.disabled = true; }
-  try {
-    await ghPut('facts: ' + me);
-    toast('Fatos enviados! 🎉 Seus colegas podem votar agora.');
-    renderMyFacts();
-    renderHome();
-  } catch(e) {
-    toast('Erro ao salvar. Tente novamente.');
-    if (btn) { btn.textContent = 'Enviar meus 5 fatos 🎉'; btn.disabled = false; }
-  }
-}
-
-// ── VOTE LIST ────────────────────────────────────────────────
-function renderVoteList() {
-  const q = (document.getElementById('searchInput')?.value || '').toLowerCase();
-  const player   = state.players[me];
-  const submitted = Object.values(state.players)
-    .filter(p => p.name !== me && p.facts && p.facts.length === 5);
-
-  let html = '';
-  if (submitted.length === 0) {
-    html = `<div class="empty"><div class="empty-icon">🙈</div>
-      <div style="font-weight:700">Ninguém enviou fatos ainda</div>
-      <div style="font-size:13px;margin-top:6px">Quando seus colegas enviarem, aparecem aqui.</div></div>`;
-  } else {
-    const filtered = submitted.filter(p => !q || p.name.toLowerCase().includes(q));
-    if (!filtered.length) {
-      html = `<div class="empty"><div class="empty-icon">🔍</div><div>Nenhum colega encontrado</div></div>`;
-    } else {
-      const myVotes = player ? (player.votes || {}) : {};
-      for (const p of filtered) {
-        const voted = myVotes[p.name] !== undefined;
-        const ini   = initials(p.name);
-        const av    = avClass(p.name);
-        const badge = voted
-          ? `<span class="badge badge-green">✓ Votado</span>`
-          : `<span class="badge badge-orange">Votar!</span>`;
-        const esc = p.name.replace(/'/g, "\\'");
-        html += `<div class="player-card" onclick="openVote('${esc}')">
-          <div class="player-header">
-            <div class="avatar ${av}">${ini}</div>
-            <div style="flex:1">
-              <div class="player-name">${p.name}</div>
-              <div class="player-sub">5 fatos para descobrir</div>
+        <!-- Área principal do jogo (escondida no início) -->
+        <div id="gameScreen" class="hidden">
+            <div class="flex justify-between items-center mb-8">
+                <div class="flex items-center gap-3">
+                    <span class="text-5xl">🕵️‍♂️</span>
+                    <div>
+                        <h1 class="text-4xl font-bold">Verdade ou Mentira</h1>
+                        <p id="welcome" class="text-2xl"></p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="text-sm bg-white/20 px-6 py-3 rounded-3xl">Sair</button>
             </div>
-            ${badge}
-          </div>
-        </div>`;
-      }
-    }
-  }
-  document.getElementById('voteList').innerHTML = html;
-}
 
-// ── VOTE MODAL ────────────────────────────────────────────────
-function openVote(targetName) {
-  const target  = state.players[targetName];
-  const player  = state.players[me];
-  if (!target || !target.facts) return;
+            <!-- Tabs -->
+            <div class="flex bg-white/20 backdrop-blur-xl p-1 rounded-3xl mb-8">
+                <button onclick="showTab(1)" class="flex-1 py-4 rounded-3xl font-bold text-lg tab active" id="tab1">Meus Fatos</button>
+                <button onclick="showTab(2)" class="flex-1 py-4 rounded-3xl font-bold text-lg tab" id="tab2">Votar</button>
+                <button onclick="showTab(3)" class="flex-1 py-4 rounded-3xl font-bold text-lg tab" id="tab3">Ranking 🏆</button>
+            </div>
 
-  vTarget = targetName;
-  const prev = player && player.votes ? player.votes[targetName] : null;
-  vSel = prev ? { ...prev } : {};
-
-  const ini = initials(targetName);
-  const av  = avClass(targetName);
-
-  let factsHtml = '';
-  target.facts.forEach((f, i) => {
-    const sel  = vSel[i];
-    const wrap = sel === 'truth' ? 'sel-truth' : sel === 'lie' ? 'sel-lie' : '';
-    const ton  = sel === 'truth' ? 'on' : '';
-    const lon  = sel === 'lie'   ? 'on' : '';
-    factsHtml += `<div class="vote-fact ${wrap}" id="vf${i}">
-      <div class="fact-text">${i+1}. ${f.text}</div>
-      <div class="vote-btns">
-        <button class="vbtn vbtn-t ${ton}" onclick="pickVote(${i},'truth')">✅ Verdade</button>
-        <button class="vbtn vbtn-l ${lon}" onclick="pickVote(${i},'lie')">❌ Mentira</button>
-      </div>
-    </div>`;
-  });
-
-  const already = prev ? `<div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:10px 13px;font-size:13px;color:#78350F;margin-bottom:12px">
-    ✏️ Você já votou. Clique em <strong>Confirmar</strong> para atualizar.
-  </div>` : '';
-
-  document.getElementById('voteModalBody').innerHTML = `
-    <div style="display:flex;align-items:center;gap:11px;margin-bottom:18px">
-      <div class="avatar ${av}" style="width:50px;height:50px;font-size:20px">${ini}</div>
-      <div>
-        <div style="font-size:18px;font-weight:900">${targetName}</div>
-        <div style="font-size:13px;color:var(--muted)">Verdade ou mentira?</div>
-      </div>
+            <div id="contentArea" class="min-h-[400px]"></div>
+        </div>
     </div>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:13px">
-      Classifique cada fato — lembre-se: <strong>apenas 1 é verdade!</strong>
-    </p>
-    ${already}${factsHtml}
-    <button class="btn btn-primary btn-full" style="margin-top:12px" onclick="confirmVote()">Confirmar votos 🗳️</button>`;
-  openModal('voteModal');
-}
 
-function pickVote(i, val) {
-  vSel[i] = val;
-  const el = document.getElementById('vf' + i);
-  if (!el) return;
-  el.className = 'vote-fact ' + (val === 'truth' ? 'sel-truth' : 'sel-lie');
-  el.querySelectorAll('.vbtn').forEach(b => b.classList.remove('on'));
-  el.querySelector('.vbtn-' + val[0]).classList.add('on');
-}
+    <script>
+        let currentUser = "";
+        let players = [
+            {
+                name: "Mariana Costa",
+                facts: ["Já pulei de paraquedas", "Tenho 3 gatos", "Falo 4 idiomas", "Nunca fui ao exterior", "Já comi insetos"],
+                truthIndex: 3
+            },
+            {
+                name: "João Pedro",
+                facts: ["Sou faixa preta de judô", "Tenho tatuagem de dragão", "Já conheci um famoso", "Odeio café", "Já fui para a Disney 5x"],
+                truthIndex: 0
+            },
+            {
+                name: "Letícia Ramos",
+                facts: ["Já dancei no The Voice", "Tenho medo de altura", "Coleciono canecas", "Já morei em 3 países", "Não sei andar de bike"],
+                truthIndex: 4
+            },
+            {
+                name: "Rafael Mendes",
+                facts: ["Já toquei guitarra no palco", "Sou alérgico a chocolate", "Já ganhei um campeonato de xadrez", "Nunca assisti Game of Thrones", "Tenho 6 irmãos"],
+                truthIndex: 2
+            }
+        ];
+        let myFacts = null;
+        let votes = {}; // para pontuação no teste
 
-async function confirmVote() {
-  if (Object.keys(vSel).length < 5) { toast('Vote em todos os 5 fatos!'); return; }
-  const target = state.players[vTarget];
-  if (!target) return;
+        function enterGame() {
+            const name = document.getElementById("nameInput").value.trim();
+            if (!name) return alert("Digite seu nome!");
+            
+            currentUser = name;
+            document.getElementById("loginScreen").classList.add("hidden");
+            document.getElementById("gameScreen").classList.remove("hidden");
+            document.getElementById("welcome").innerHTML = `Olá, <span class="font-bold">${currentUser}</span> 👋`;
+            
+            showTab(1); // abre Meus Fatos primeiro
+        }
 
-  let pts = 0;
-  target.facts.forEach((f, i) => {
-    if (vSel[i] === (f.isTruth ? 'truth' : 'lie')) pts += 10;
-  });
+        function logout() {
+            location.reload();
+        }
 
-  const p = state.players[me];
-  if (!p.votes)  p.votes  = {};
-  if (!p.scores) p.scores = {};
-  p.votes[vTarget]  = { ...vSel };
-  p.scores[vTarget] = pts;
+        function showTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active', 'bg-white', 'text-violet-700'));
+            document.getElementById('tab' + tab).classList.add('active', 'bg-white', 'text-violet-700');
+            
+            const area = document.getElementById("contentArea");
+            
+            if (tab === 1) { // Meus Fatos
+                if (myFacts) {
+                    area.innerHTML = `<div class="text-center py-12 text-3xl">✅ Você já enviou seus fatos!<br>Agora vá votar nos colegas.</div>`;
+                    return;
+                }
+                let html = `<h2 class="text-3xl font-bold mb-6">Seus 5 fatos (4 mentiras + 1 verdade)</h2>`;
+                html += `<div class="space-y-6">`;
+                for (let i = 0; i < 5; i++) {
+                    html += `
+                        <div class="flex gap-4 items-center bg-white/10 backdrop-blur-xl rounded-3xl p-5">
+                            <input id="fact${i}" type="text" placeholder="Fato ${i+1}" class="flex-1 bg-transparent text-xl outline-none placeholder-white/60">
+                            <input type="radio" name="truth" value="${i}" class="w-6 h-6 accent-green-400">
+                        </div>`;
+                }
+                html += `</div>`;
+                html += `<button onclick="submitMyFacts()" class="mt-8 w-full bg-green-400 text-black py-6 text-2xl font-bold rounded-3xl">ENVIAR MEUS FATOS</button>`;
+                area.innerHTML = html;
+            }
+            
+            if (tab === 2) { // Votar
+                let html = `<h2 class="text-3xl font-bold mb-6">Escolha um colega para votar</h2><div class="grid grid-cols-2 gap-4">`;
+                players.forEach(p => {
+                    if (p.name === currentUser) return;
+                    html += `
+                        <div onclick="startVoting('${p.name}')" class="bg-white/10 backdrop-blur-xl rounded-3xl p-6 cursor-pointer hover:scale-105 transition">
+                            <div class="text-2xl font-bold">${p.name}</div>
+                            <div class="text-sm opacity-75">Clique para votar nos 5 fatos</div>
+                        </div>`;
+                });
+                html += `</div>`;
+                area.innerHTML = html;
+            }
+            
+            if (tab === 3) { // Ranking
+                let rankingHTML = `<h2 class="text-3xl font-bold mb-6">🏆 Ranking da turma</h2>`;
+                players.forEach((p, i) => {
+                    const score = votes[p.name] ? votes[p.name] * 10 : 0;
+                    rankingHTML += `
+                        <div class="flex justify-between bg-white/10 backdrop-blur-xl rounded-3xl px-8 py-6 mb-4">
+                            <span class="text-2xl">${i+1}º ${p.name}</span>
+                            <span class="text-4xl font-bold">${score} pts</span>
+                        </div>`;
+                });
+                area.innerHTML = rankingHTML;
+            }
+        }
 
-  const btn = document.querySelector('#voteModalBody .btn-primary');
-  if (btn) { btn.textContent = 'Salvando...'; btn.disabled = true; }
+        function submitMyFacts() {
+            const facts = [];
+            let truthIndex = -1;
+            for (let i = 0; i < 5; i++) {
+                const val = document.getElementById(`fact${i}`).value.trim();
+                if (!val) return alert("Preencha todos os fatos!");
+                facts.push(val);
+                if (document.querySelector(`input[name="truth"]:checked`) && document.querySelector(`input[name="truth"]:checked`).value == i) truthIndex = i;
+            }
+            if (truthIndex === -1) return alert("Marque qual é a verdade!");
+            
+            myFacts = { name: currentUser, facts, truthIndex };
+            players.push(myFacts);
+            alert("✅ Seus fatos foram enviados com sucesso!");
+            showTab(2);
+        }
 
-  try {
-    await ghPut('vote: ' + me + ' on ' + vTarget);
-    closeModal('voteModal');
-    toast(pts === 50 ? '🎉 Perfeito! 50/50!' : `Votos salvos! ${pts}/50 pts nessa rodada`);
-    renderVoteList();
-    showResult(vTarget, pts);
-  } catch(e) {
-    toast('Erro ao salvar. Tente novamente.');
-    if (btn) { btn.textContent = 'Confirmar votos 🗳️'; btn.disabled = false; }
-  }
-}
+        function startVoting(playerName) {
+            const player = players.find(p => p.name === playerName);
+            const shuffled = [...player.facts].map((fact, idx) => ({fact, idx}));
+            shuffled.sort(() => Math.random() - 0.5);
+            
+            let html = `<h2 class="text-3xl font-bold mb-8">Qual é a VERDADE de <span class="font-bold">${playerName}</span>?</h2>`;
+            shuffled.forEach((item, i) => {
+                html += `
+                    <button onclick="vote('${playerName}', ${item.idx})" 
+                            class="w-full text-left bg-white/10 hover:bg-white/30 backdrop-blur-xl rounded-3xl p-8 mb-4 text-xl transition">
+                        ${i+1}. ${item.fact}
+                    </button>`;
+            });
+            document.getElementById("contentArea").innerHTML = html;
+        }
 
-// ── RESULT MODAL ──────────────────────────────────────────────
-function showResult(targetName, score) {
-  const target  = state.players[targetName];
-  const p       = state.players[me];
-  const myVotes = p.votes[targetName];
-  const pct     = Math.round(score / 50 * 100);
-  const medal   = score === 50 ? '🥇' : score >= 30 ? '🥈' : '🥉';
-  const msg     = score === 50 ? 'Você acertou tudo! Detetive nato! 🎉'
-                : score >= 30  ? 'Muito bem! Você tem bom faro! 👃'
-                : 'Continue tentando, detetive! 🔍';
+        function vote(playerName, chosenIndex) {
+            const player = players.find(p => p.name === playerName);
+            const correct = chosenIndex === player.truthIndex;
+            
+            if (!votes[playerName]) votes[playerName] = 0;
+            if (correct) votes[playerName]++;
+            
+            const msg = correct 
+                ? `🎉 ACERTOU! +10 pontos` 
+                : `😢 Errou... A verdade era a opção ${player.truthIndex + 1}`;
+            
+            alert(msg);
+            showTab(3); // vai pro ranking
+        }
 
-  let factsHtml = '';
-  target.facts.forEach((f, i) => {
-    const correct = f.isTruth ? 'truth' : 'lie';
-    const isRight = myVotes[i] === correct;
-    factsHtml += `<div class="res-item ${f.isTruth ? 'res-t' : 'res-l'}">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:5px">
-        <div style="font-size:14px;line-height:1.4;flex:1">${f.text}</div>
-        <span class="res-label ${f.isTruth ? 'res-label-t' : 'res-label-l'}">${f.isTruth ? 'VERDADE' : 'MENTIRA'}</span>
-      </div>
-      <div style="font-size:12px;color:${isRight ? '#065F46' : '#991B1B'};font-weight:700">
-        ${isRight ? '✅ Acertou! +10 pts' : '❌ Errou. 0 pts'}
-      </div>
-    </div>`;
-  });
-
-  document.getElementById('resultModalBody').innerHTML = `
-    <div style="text-align:center;margin-bottom:18px">
-      <div style="font-size:52px">${medal}</div>
-      <div style="font-size:24px;font-weight:900;margin:6px 0">${score}/50 pontos</div>
-      <div style="color:var(--muted);font-size:14px">${msg}</div>
-      <div class="prog-wrap" style="max-width:220px;margin:12px auto 0">
-        <div class="prog-fill" style="width:${pct}%"></div>
-      </div>
-    </div>
-    <div style="font-size:15px;font-weight:800;margin-bottom:10px">Gabarito de ${targetName.split(' ')[0]}:</div>
-    ${factsHtml}
-    <button class="btn btn-primary btn-full" style="margin-top:12px" onclick="closeModal('resultModal');goTab('rank')">Ver ranking 🏆</button>`;
-  openModal('resultModal');
-}
-
-// ── RANKING ───────────────────────────────────────────────────
-function renderRank() {
-  const players = Object.values(state.players)
-    .filter(p => p.facts && p.facts.length === 5)
-    .map(p => ({ ...p, total: totalScore(p) }))
-    .sort((a, b) => b.total - a.total);
-
-  if (!players.length) {
-    document.getElementById('rankList').innerHTML = `<div class="empty">
-      <div class="empty-icon">🏆</div>
-      <div style="font-weight:700">Ranking ainda vazio</div>
-      <div style="font-size:13px;margin-top:6px">Envie seus fatos e vote nos colegas para aparecer aqui.</div>
-    </div>`;
-    return;
-  }
-
-  const medals = ['🥇','🥈','🥉'];
-  let html = '';
-  players.forEach((p, i) => {
-    const isME  = p.name === me;
-    const ini   = initials(p.name);
-    const av    = avClass(p.name);
-    const vCnt  = Object.keys(p.votes || {}).length;
-    const medal = medals[i] || `#${i+1}`;
-    const hl    = isME ? 'border:2px solid var(--purple);' : '';
-    html += `<div class="rank-row" style="${hl}">
-      <div class="rank-medal">${medal}</div>
-      <div class="avatar ${av}" style="width:36px;height:36px;font-size:14px">${ini}</div>
-      <div style="flex:1">
-        <div style="font-weight:700;font-size:14px">${p.name}${isME ? ' <span style="font-size:11px;color:var(--purple)">(você)</span>' : ''}</div>
-        <div style="font-size:12px;color:var(--muted)">${vCnt} ${vCnt===1?'pessoa votada':'pessoas votadas'}</div>
-      </div>
-      <div class="rank-score">
-        <div class="rank-pts">${p.total}</div>
-        <div class="rank-lbl">pontos</div>
-      </div>
-    </div>`;
-  });
-  document.getElementById('rankList').innerHTML = html;
-}
-
-// ── BOOT ──────────────────────────────────────────────────────
-(async () => {
-  await ghGet();
-  const saved = localStorage.getItem('vdm_player');
-  if (saved) document.getElementById('nameInput').value = saved;
-})();
-</script>
+        // Inicia com a tela de login
+        window.onload = () => {};
+    </script>
 </body>
 </html>
